@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AKTU BOE096 — Digital Marketing Study Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#090b10;--bg2:#111420;--bg3:#181c2c;--bg4:#1f2438;
+  --blue:#5b8fff;--blue2:#a0c4ff;--cyan:#40d4c8;--purple:#b48fff;
+  --gold:#e8c97a;--amber:#d4a040;
+  --text:#e8eaf0;--text2:#9098b0;--text3:#555e7a;
+  --border:rgba(91,143,255,0.10);--border2:rgba(91,143,255,0.22);
+  --coral:#e07878;--green:#6ed68a;
+  --r:10px;--rsm:6px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:'IBM Plex Sans',sans-serif;font-size:15px;line-height:1.78;}
+.wrap{max-width:940px;margin:0 auto;padding:2rem 1.5rem 5rem;}
+
+/* HEADER */
+.hdr{text-align:center;padding:2.8rem 0 2rem;border-bottom:1px solid var(--border);margin-bottom:1.8rem;position:relative;}
+.hdr::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:300px;height:200px;background:radial-gradient(ellipse,rgba(91,143,255,0.07) 0%,transparent 70%);pointer-events:none;}
+.hdr-tag{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:3px;color:var(--blue);text-transform:uppercase;padding:4px 14px;border:1px solid rgba(91,143,255,0.3);border-radius:50px;display:inline-block;margin-bottom:1rem;}
+.hdr h1{font-family:'Playfair Display',serif;font-size:2.3rem;color:var(--blue2);line-height:1.2;margin-bottom:.4rem;}
+.hdr h1 span{color:var(--cyan);}
+.hdr p{color:var(--text2);font-size:13px;}
+.hdr-meta{display:flex;justify-content:center;gap:2rem;margin-top:1.2rem;flex-wrap:wrap;}
+.hdr-meta span{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text3);}
+.hdr-meta b{color:var(--blue2);}
+
+/* TABS */
+.tabs{display:flex;gap:5px;background:var(--bg2);padding:5px;border-radius:var(--r);border:1px solid var(--border);margin-bottom:1.8rem;flex-wrap:wrap;}
+.tb{flex:1;min-width:140px;padding:9px 6px;border:none;background:transparent;color:var(--text2);font-family:'IBM Plex Sans',sans-serif;font-size:12px;cursor:pointer;border-radius:var(--rsm);transition:all .2s;text-align:center;}
+.tb:hover{background:var(--bg3);color:var(--text);}
+.tb.active{background:var(--bg4);color:var(--blue2);border:1px solid var(--border2);}
+.tb .un{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--cyan);display:block;margin-bottom:2px;}
+
+/* PANELS */
+.panel{display:none;}.panel.active{display:block;animation:fi .3s ease;}
+@keyframes fi{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+
+/* UNIT HEADER */
+.uhdr{display:flex;gap:14px;align-items:flex-start;padding-bottom:1.2rem;border-bottom:1px solid var(--border);margin-bottom:1.5rem;}
+.ubig{font-family:'Playfair Display',serif;font-size:2.2rem;color:rgba(91,143,255,0.2);min-width:44px;line-height:1;}
+.utitle{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--blue2);}
+.usub{font-size:12px;color:var(--text2);font-style:italic;margin-top:3px;}
+
+/* LEGEND */
+.legend{display:flex;gap:1.2rem;flex-wrap:wrap;margin-bottom:1.4rem;padding:10px 14px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--rsm);}
+.legend-item{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text2);}
+.lbar{width:12px;height:12px;border-radius:2px;flex-shrink:0;}
+
+/* QUESTION CARD */
+.qblock{margin-bottom:12px;border:1px solid var(--border);border-radius:var(--r);background:var(--bg2);overflow:hidden;}
+.qblock.must{border-left:3px solid var(--coral);}
+.qblock.high{border-left:3px solid var(--blue);}
+.qblock.med{border-left:3px solid var(--cyan);}
+.qhead{padding:.85rem 1.1rem;display:flex;align-items:flex-start;gap:12px;cursor:pointer;user-select:none;}
+.qhead:hover{background:var(--bg3);}
+.qn{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text3);min-width:22px;margin-top:3px;}
+.qinfo{flex:1;}
+.qtxt{font-size:13.5px;color:var(--text);margin-bottom:5px;line-height:1.5;}
+.qmeta{display:flex;gap:7px;flex-wrap:wrap;align-items:center;}
+.fbadge{font-family:'JetBrains Mono',monospace;font-size:10.5px;padding:2px 9px;border-radius:50px;border:1px solid;}
+.f-hot{color:#f09090;border-color:rgba(224,120,120,.4);background:rgba(224,120,120,.07);}
+.f-warm{color:var(--blue2);border-color:rgba(91,143,255,.35);background:rgba(91,143,255,.07);}
+.f-med{color:#80d4cc;border-color:rgba(64,212,200,.3);background:rgba(64,212,200,.07);}
+.ttag{font-size:10.5px;color:var(--text3);padding:2px 7px;background:var(--bg3);border-radius:4px;}
+.marks{font-size:10.5px;color:var(--amber);padding:2px 7px;background:rgba(212,160,64,.08);border:1px solid rgba(212,160,64,.25);border-radius:4px;font-family:'JetBrains Mono',monospace;}
+.ticon{font-size:16px;color:var(--text3);transition:transform .3s;flex-shrink:0;margin-top:1px;}
+.qblock.open .ticon{transform:rotate(45deg);color:var(--blue);}
+
+/* SOLUTION */
+.sol{display:none;padding:0 1.1rem 1.2rem;}
+.qblock.open .sol{display:block;}
+.sdivider{height:1px;background:var(--border);margin-bottom:1rem;}
+
+/* Answer sections */
+.spoint{margin-bottom:.9rem;}
+.spoint-label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--cyan);margin-bottom:5px;}
+.spoint p{font-size:13.5px;color:var(--text2);margin-bottom:4px;}
+.spoint b{color:var(--text);}
+.spoint ul{padding-left:1.2rem;margin-top:4px;}
+.spoint li{font-size:13.5px;color:var(--text2);margin-bottom:3px;}
+.spoint li b{color:var(--text);}
+
+/* Key Box */
+.keybox{background:var(--bg3);border:1px solid var(--border);border-radius:var(--rsm);padding:10px 14px;margin:6px 0;font-size:13.5px;color:var(--text2);line-height:1.8;}
+.keybox b{color:var(--blue2);}
+
+/* Ans box */
+.ans{background:rgba(64,212,200,.06);border:1px solid rgba(64,212,200,.2);border-radius:var(--rsm);padding:10px 14px;margin-top:8px;}
+.ans-lbl{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--cyan);text-transform:uppercase;margin-bottom:4px;}
+.ans p{font-size:13.5px;color:var(--text);}
+
+/* Comparison table */
+.ctbl{width:100%;border-collapse:collapse;font-size:12.5px;margin:8px 0;}
+.ctbl th{background:var(--bg3);color:var(--blue2);font-family:'JetBrains Mono',monospace;font-size:11px;padding:7px 10px;border:1px solid var(--border);text-align:left;}
+.ctbl td{padding:6px 10px;border:1px solid var(--border);color:var(--text2);vertical-align:top;}
+.ctbl tr:hover td{background:rgba(91,143,255,.04);}
+
+/* Note */
+.note{background:rgba(212,160,64,.06);border-left:3px solid var(--amber);padding:8px 12px;margin-top:8px;font-size:12.5px;color:var(--text2);border-radius:0 var(--rsm) var(--rsm) 0;}
+
+/* Tip box */
+.tipbox{background:var(--bg2);border:1px solid rgba(110,214,138,.2);border-left:3px solid var(--green);border-radius:var(--r);padding:1rem 1.25rem;margin-top:1.5rem;}
+.tiplbl{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--green);text-transform:uppercase;margin-bottom:5px;}
+.tipbox p{font-size:13px;color:var(--text2);}
+
+/* Section label */
+.slbl{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:1rem;margin-top:1.8rem;display:flex;align-items:center;gap:10px;}
+.slbl::after{content:'';flex:1;height:1px;background:var(--border);}
+
+sup,sub{font-size:.7em;}
+@media(max-width:600px){.hdr h1{font-size:1.7rem;}.tabs{flex-direction:column;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hdr">
+  <div class="hdr-tag">BOE096 / KOE094 — AKTU Open Elective</div>
+  <h1>Digital <span>&amp;</span> Social Media<br>Marketing</h1>
+  <p>Most asked questions · Exam frequency · Complete answers — All 5 Units</p>
+  <div class="hdr-meta">
+    <span><b>~7 years</b> of AKTU papers analysed</span>
+    <span><b>2018 – 2024</b></span>
+    <span><b>B.Tech</b> Open Elective</span>
+    <span><b>Section B:</b> 10 marks each</span>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tb active" onclick="showTab('u1',this)"><span class="un">UNIT I</span>Intro to Digital Mktg</button>
+  <button class="tb" onclick="showTab('u2',this)"><span class="un">UNIT II</span>Acquiring Users / SEO</button>
+  <button class="tb" onclick="showTab('u3',this)"><span class="un">UNIT III</span>Social Media Mktg</button>
+  <button class="tb" onclick="showTab('u4',this)"><span class="un">UNIT IV</span>Digital Org. Design</button>
+  <button class="tb" onclick="showTab('u5',this)"><span class="un">UNIT V</span>Innovation &amp; Trends</button>
+</div>
+
+<!-- ═══════════ UNIT 1 ═══════════ -->
+<div class="panel active" id="u1">
+<div class="uhdr"><div class="ubig">I</div><div><div class="utitle">Introduction to Digital Marketing</div><div class="usub">Digital world · Traditional vs Digital · 7Ps · Consumer Journey · IIMC</div></div></div>
+
+<div class="legend">
+  <div class="legend-item"><div class="lbar" style="background:var(--coral)"></div>Must-do (7–8×)</div>
+  <div class="legend-item"><div class="lbar" style="background:var(--blue)"></div>High (5–6×)</div>
+  <div class="legend-item"><div class="lbar" style="background:var(--cyan)"></div>Medium (3–4×)</div>
+</div>
+
+<div class="slbl" style="color:var(--coral)">🔥 Most Asked Questions</div>
+
+<!-- Q1-1 -->
+<div class="qblock must" id="q1-1">
+<div class="qhead" onclick="toggle('q1-1')">
+  <div class="qn">Q1</div>
+  <div class="qinfo">
+    <div class="qtxt">What is Digital Marketing? Compare Traditional Marketing vs Digital Marketing. What are the advantages of digital marketing?</div>
+    <div class="qmeta"><span class="fbadge f-hot">🔥 Asked 8×</span><span class="ttag">Definition</span><span class="marks">10 marks</span></div>
+  </div>
+  <div class="ticon">+</div>
+</div>
+<div class="sol"><div class="sdivider"></div>
+  <div class="spoint"><div class="spoint-label">Definition</div>
+  <div class="keybox"><b>Digital Marketing</b> is the promotion of products, brands, and services using digital technologies — primarily the internet — including mobile phones, display advertising, and other digital media. It encompasses all marketing efforts that use an electronic device or the internet to connect with customers.</div></div>
+
+  <div class="spoint"><div class="spoint-label">Traditional vs Digital Marketing — Comparison Table</div>
+  <table class="ctbl">
+    <tr><th>Basis</th><th>Traditional Marketing</th><th>Digital Marketing</th></tr>
+    <tr><td>Medium</td><td>TV, radio, print, billboards</td><td>Internet, social media, email, mobile</td></tr>
+    <tr><td>Reach</td><td>Limited, local/regional</td><td>Global, unlimited</td></tr>
+    <tr><td>Cost</td><td>High (TV ads, print)</td><td>Low to moderate (PPC, email)</td></tr>
+    <tr><td>Interaction</td><td>One-way communication</td><td>Two-way, interactive</td></tr>
+    <tr><td>Measurability</td><td>Difficult to measure ROI</td><td>Easily measurable (analytics)</td></tr>
+    <tr><td>Targeting</td><td>Mass audience</td><td>Highly targeted (demographics, behavior)</td></tr>
+    <tr><td>Flexibility</td><td>Low — hard to change once published</td><td>High — can be changed in real time</td></tr>
+    <tr><td>Feedback</td><td>Slow, difficult to collect</td><td>Instant — comments, likes, reviews</td></tr>
+    <tr><td>Examples</td><td>Newspaper ads, pamphlets, TV</td><td>SEO, social media ads, email, PPC</td></tr>
+  </table></div>
+
+  <div class="spoint"><div class="spoint-label">Advantages of Digital Marketing</div>
+  <ul>
+    <li><b>Global Reach:</b> Market products to customers anywhere in the world at low cost.</li>
+    <li><b>Cost-Effective:</b> Far cheaper than traditional advertising — small businesses can compete with large ones.</li>
+    <li><b>Measurable Results:</b> Track clicks, conversions, impressions in real time using analytics tools.</li>
+    <li><b>Personalization:</b> Target specific audiences based on age, interests, behavior, location.</li>
+    <li><b>Higher Engagement:</b> Social media, email and content create direct interaction with customers.</li>
+    <li><b>Better ROI:</b> Email marketing, SEO and content marketing deliver high return on investment.</li>
+    <li><b>24/7 Availability:</b> Online stores and ads work round the clock.</li>
+    <li><b>Easy to Adapt:</b> Campaigns can be modified or stopped instantly based on performance data.</li>
+  </ul></div>
+  <div class="ans"><div class="ans-lbl">Key Line for Exam</div><p>Digital marketing leverages the power of internet and digital devices to reach the right audience at the right time with the right message — at a fraction of traditional marketing costs.</p></div>
+</div></div>
+
+<!-- Q1-2 -->
+<div class="qblock must" id="q1-2">
+<div class="qhead" onclick="toggle('q1-2')">
+  <div class="qn">Q2</div>
+  <div class="qinfo">
+    <div class="qtxt">Explain the 7Ps of Marketing Mix in the digital/online context. How does it differ from traditional 4Ps?</div>
+    <div class="qmeta"><span class="fbadge f-hot">🔥 Asked 7×</span><span class="ttag">Marketing Mix</span><span class="marks">10 marks</span></div>
+  </div>
+  <div class="ticon">+</div>
+</div>
+<div class="sol"><div class="sdivider"></div>
+  <div class="spoint"><div class="spoint-label">Traditional 4Ps vs Extended 7Ps</div>
+  <div class="keybox">Traditional 4Ps (McCarthy): <b>Product, Price, Place, Promotion</b><br>Extended 7Ps (Booms &amp; Bitner): + <b>People, Process, Physical Evidence</b></div></div>
+
+  <div class="spoint"><div class="spoint-label">7Ps in Digital Context</div>
+  <ul>
+    <li><b>1. Product:</b> In digital marketing, products can be digital goods (apps, e-books, software). Customer reviews and UGC (user-generated content) shape the product perception. Customization is possible online.</li>
+    <li><b>2. Price:</b> Dynamic pricing, discounts, comparison shopping. Price transparency is high online. Subscription models, freemium, flash sales.</li>
+    <li><b>3. Place (Distribution):</b> Online stores, e-commerce websites, app marketplaces, social commerce. 24/7 availability, global distribution.</li>
+    <li><b>4. Promotion:</b> SEO, SEM, social media ads, email marketing, content marketing, influencer marketing, affiliate marketing.</li>
+    <li><b>5. People:</b> Customer support via chatbots, live chat, social media. Employee digital literacy and brand ambassadors.</li>
+    <li><b>6. Process:</b> Seamless online buying process, checkout experience, order tracking, returns policy. UX design is critical.</li>
+    <li><b>7. Physical Evidence:</b> Website design, branding, online reviews, ratings, star ratings, trust badges (SSL, payment icons).</li>
+  </ul></div>
+  <div class="ans"><div class="ans-lbl">Key Point</div><p>In digital marketing, all 7Ps are interconnected and must be optimised together for a consistent, trust-building online customer experience.</p></div>
+</div></div>
+
+<!-- Q1-3 -->
+<div class="qblock must" id="q1-3">
+<div class="qhead" onclick="toggle('q1-3')">
+  <div class="qn">Q3</div>
+  <div class="qinfo">
+    <div class="qtxt">Explain the modern digital consumer and their digital journey. What are the key stages in a consumer's digital journey?</div>
+    <div class="qmeta"><span class="fbadge f-hot">🔥 Asked 7×</span><span class="ttag">Consumer Journey</span><span class="marks">10 marks</span></div>
+  </div>
+  <div class="ticon">+</div>
+</div>
+<div class="sol"><div class="sdivider"></div>
+  <div class="spoint"><div class="spoint-label">The Modern Digital Consumer</div>
+  <div class="keybox">The modern digital consumer is <b>informed, connected, empowered</b> and highly demanding. They use multiple devices (smartphone, laptop, tablet) and expect personalized, instant, and seamless experiences across all touchpoints.</div></div>
+
+  <div class="spoint"><div class="spoint-label">Characteristics of Modern Digital Consumer</div>
+  <ul>
+    <li>Uses search engines before making any purchase decision</li>
+    <li>Reads online reviews and peer recommendations</li>
+    <li>Expects fast, mobile-friendly experiences</li>
+    <li>Engages with brands on social media</li>
+    <li>Prefers personalized content and offers</li>
+    <li>Multi-channel behavior (online research → offline purchase or vice versa)</li>
+  </ul></div>
+
+  <div class="spoint"><div class="spoint-label">Stages of Digital Consumer Journey (AIDA model / Customer Funnel)</div>
+  <ul>
+    <li><b>1. Awareness:</b> Consumer becomes aware of a brand/product through ads, social media, search, or word-of-mouth. <i>Marketer uses: SEO, social media ads, content marketing.</i></li>
+    <li><b>2. Interest / Consideration:</b> Consumer researches the product — reads blogs, watches videos, compares options. <i>Marketer uses: email marketing, retargeting, informative content.</i></li>
+    <li><b>3. Desire / Intent:</b> Consumer shows intent — adds to cart, visits website multiple times. <i>Marketer uses: personalized offers, testimonials, trust badges.</i></li>
+    <li><b>4. Action / Purchase:</b> Consumer makes the purchase. <i>Marketer uses: easy checkout, limited-time offers, discounts.</i></li>
+    <li><b>5. Loyalty / Advocacy:</b> Post-purchase, happy customers become repeat buyers and brand advocates. <i>Marketer uses: loyalty programmes, social sharing, reviews.</i></li>
+  </ul></div>
+  <div class="ans"><div class="ans-lbl">Key Takeaway</div><p>The digital consumer journey is non-linear — consumers can enter and exit at any stage, which is why omnichannel marketing is essential.</p></div>
+</div></div>
+
+<!-- Q1-4 -->
+<div class="qblock high" id="q1-4">
+<div class="qhead" onclick="toggle('q1-4')">
+  <div class="qn">Q4</div>
+  <div class="qinfo">
+    <div class="qtxt">What is Integrated Internet Marketing Communication (IIMC)? Explain its components and importance.</div>
+    <div class="qmeta"><span class="fbadge f-warm">⚡ Asked 6×</span><span class="ttag">IIMC</span><span class="marks">10 marks</span></div>
+  </div>
+  <div class="ticon">+</div>
+</div>
+<div class="sol"><div class="sdivider"></div>
+  <div class="spoint"><div class="spoint-label">Definition</div>
+  <div class="keybox"><b>IIMC</b> is the process of coordinating all online marketing activities — including SEO, social media, email, content, and paid advertising — to deliver a <b>consistent, unified brand message</b> across all digital channels.</div></div>
+
+  <div class="spoint"><div class="spoint-label">Key Components of IIMC</div>
+  <ul>
+    <li><b>Website:</b> The central hub of all digital marketing efforts. Must be fast, responsive, and SEO-optimized.</li>
+    <li><b>Search Engine Marketing (SEO + PPC):</b> Drives organic and paid traffic.</li>
+    <li><b>Social Media Marketing:</b> Facebook, Instagram, LinkedIn — builds brand community.</li>
+    <li><b>Email Marketing:</b> Direct communication channel with high ROI.</li>
+    <li><b>Content Marketing:</b> Blogs, videos, infographics — educates and attracts customers.</li>
+    <li><b>Online PR:</b> Managing brand reputation through press releases and media relations.</li>
+    <li><b>Affiliate / Influencer Marketing:</b> Leverages others' audiences for reach.</li>
+    <li><b>Analytics / Data:</b> Measures performance and guides strategy adjustment.</li>
+  </ul></div>
+
+  <div class="spoint"><div class="spoint-label">Importance of IIMC</div>
+  <ul>
+    <li>Creates a <b>consistent brand image</b> across all channels</li>
+    <li>Avoids conflicting messages that confuse customers</li>
+    <li>Maximises impact by reinforcing the same message through multiple touchpoints</li>
+    <li>Improves customer experience — seamless journey from awareness to purchase</li>
+    <li>More cost-effective than isolated campaigns</li>
+  </ul></div>
+  <div class="ans"><div class="ans-lbl">One-Line Definition</div><p>IIMC ensures all digital channels speak with one voice, guiding the customer smoothly through their journey from awareness to loyalty.</p></div>
+</div></div>
+
+<!-- Q1-5 -->
+<div class="qblock high" id="q1-5">
+<div class="qhead" onclick="toggle('q1-5')">
+  <div class="qn">Q5</div>
+  <div class="qinfo">
+    <div class="qtxt">What is Social Media Marketing? Explain any four social media platforms (Facebook, Instagram, LinkedIn, YouTube) with their marketing use cases.</div>
+    <div class="qmeta"><span class="fbadge f-warm">⚡ Asked 6×</span><span class="ttag">Social Media</span><span class="marks">10 marks</span></div>
+  </div>
+  <div class="ticon">+</div>
+</div>
+<div class="sol"><div class="sdivider"></div>
+  <div class="spoint"><div class="spoint-label">Definition</div>
+  <div class="keybox"><b>Social Media Marketing (SMM)</b> is the use of social media platforms to promote products/services, build brand awareness, engage with customers, and drive website traffic or sales.</div></div>
+  <div class="spoint"><div class="spoint-label">Platform-wise Use Cases</div>
+  <ul>
+    <li><b>Facebook (Meta):</b> Largest platform with 3B+ users. Best for brand pages, paid ads (Meta Ads), community groups, event promotion. Advanced audience targeting by age, location, interest.</li>
+    <li><b>Instagram:</b> Visual-first platform. Ideal for product showcasing, Stories, Reels, influencer marketing. Shopping tags allow direct purchase. Best for fashion, food, travel, lifestyle brands.</li>
+    <li><b>LinkedIn:</b> Professional network. Best for B2B marketing, thought leadership, job postings, company pages. LinkedIn Ads target by job title, industry, company size.</li>
+    <li><b>YouTube:</b> World's 2nd largest search engine. Best for product demos, tutorials, brand storytelling, ads (pre-roll, bumper ads). High engagement through long-form video content.</li>
+    <li><b>Twitter/X:</b> Real-time conversation. Best for brand news, trending topics, customer service. Hashtag campaigns build viral reach.</li>
+    <li><b>Pinterest:</b> Visual discovery engine. Best for lifestyle, home décor, fashion, recipes. High purchase intent among users.</li>
+  </ul></div>
+  <div class="ans"><div class="ans-lbl">Key Point</div><p>Each platform has a different audience and content format. Effective SMM requires choosing platforms where your <b>target audience is most active</b> and creating content that fits that platform's format.</p></div>
+</div></div>
+
+<div class="tipbox"><div class="tiplbl">Exam Tip — Unit I</div><p>In AKTU 10-mark questions, always start with a definition, then give 5–6 labelled points or a table, and end with a conclusion line. The definition + table + points format covers 10 marks reliably. <b>Traditional vs Digital comparison table</b> appears in almost every year's Section B.</p></div>
+</div><!-- /u1 -->
+
+<!-- ═══════════ UNIT 2 ═══════════ -->
+<div class="panel" id="u2">
+<div class="uhdr"><div class="ubig">II</div><div><div class="utitle">Acquiring &amp; Engaging Users through Digital Channels</div><div class="usub">SEO · SEM · Email · Viral · Content · Gamification · Analytics</div></div></div>
+<div class="legend">
+  <div class="legend-item"><div class="lbar" style="background:var(--coral)"></div>Must-do (7–8×)</div>
+  <div class="legend-item"><div class="lbar" style="background:var(--blue)"></div>High (5–6×)</div>
+  <div class="legend-item"><div class="lbar" style="background:var(--cyan)"></div>Medium (3–4×)</div>
+</div>
+<div class="slbl" style="color:var(--coral)">🔥 Most Asked Questions</div>
+
+<!-- Q2-1 -->
+<div class="qblock must" id="q2-1">
+<div class="qhead" onclick="toggle('q2-1')">
+  <div class="qn">Q1</div>
+  <div class="qinfo">
+    <div class="qtxt">What is SEO (Search Engine Optimization)? Explain On-Page and Off-Page SEO techniques in detail.</div>
+    <div class="qmeta"><span class="fbadge f-hot">🔥 Asked 8×</span><span class="ttag">SEO</span><span class="marks">10 marks</span></div>
+  </div>
+  <div class="ticon">+</div>
+</div>
+<div class="sol"><div class="sdivider"></div>
+  <div class="spoint"><div class="spoint-label">Definition</div>
+  <div class="keybox"><b>SEO (Search Engine Optimization)</b> is the process of optimizing a website to rank higher in organic (unpaid) search engine results pages (SERPs) like Google, Bing, etc. The goal is to increase website visibility, traffic, and credibility without paying for ads.</div></div>
+
+  <div class="spoint"><div class="spoint-label">On-Page SEO Techniques</div>
+  <p>On-page SEO refers to optimizations <b>done within the website</b>:</p>
+  <ul>
+    <li><b>Keyword Research &amp; Placement:</b> Identifying target keywords and including them in title, headings (H1, H2), meta description, and body content.</li>
+    <li><b>Title Tag Optimization:</b> Every page should have a unique, keyword-rich title tag (under 60 characters).</li>
+    <li><b>Meta Description:</b> A 150–160 character summary that appears in SERPs; should include keywords and a call-to-action.</li>
+    <li><b>URL Structure:</b> Clean, descriptive URLs (e.g., /digital-marketing-tips/ instead of /page?id=123).</li>
+    <li><b>Content Quality:</b> Original, valuable, well-structured content with proper use of headings, bullet points, images.</li>
+    <li><b>Image Optimization:</b> Use descriptive alt tags and compress images to improve page speed.</li>
+    <li><b>Internal Linking:</b> Linking between related pages on the same website to distribute link equity.</li>
+    <li><b>Page Speed:</b> Fast-loading pages rank higher (Google Core Web Vitals).</li>
+    <li><b>Mobile-Friendliness:</b> Google uses mobile-first indexing; site must be responsive.</li>
+  </ul></div>
+
+  <div class="spoint"><div class="spoint-label">Off-Page SEO Techniques</div>
+  <p>Off-page SEO refers to actions taken <b>outside the website</b> to improve ranking:</p>
+  <ul>
+    <li><b>Link Building (Backlinks):</b> Getting other high-authority websites to link to your site. Quality &gt; Quantity.</li>
+    <li><b>Guest Blogging:</b> Writing articles for other websites with a link back to your site.</li>
+    <li><b>Social Media Sharing:</b> Content shared on social media drives traffic and signals relevance.</li>
+    <li><b>Brand Mentions:</b> Unlinked brand mentions also contribute to authority.</li>
+    <li><b>Directory Listings:</b> Submitting site to web directories (Google My Business, Justdial).</li>
+    <li><b>Influencer Outreach:</b> Getting influencers to mention your brand with links.</li>
+    <li><b>Forum Participation:</b> Engaging in Quora, Reddit with helpful answers and links.</li>
+  </ul></div>
+  <div class="ans"><div class="ans-lbl">Key Difference</div><p><b>On-page SEO</b> = what you do on your website. <b>Off-page SEO</b> = how the rest of the internet perceives your website. Both are essential for high rankings.</p></div>
+</div></div>
+
+<!-- Q2-2 -->
+<div class="qblock must" id="q2-2">
+<div class="qhead" onclick="toggle('q2-2')">
+  <div class="qn">Q2</div>
+  <div class="qinfo">
+    <div class="qtxt">What is SEM (Search Engine Marketing)? Explain PPC (Pay-Per-Click) and Google Ads with their working process.</div>
+    <div class="qmeta"><span class="fbadge f-hot">🔥 Asked 7×</span><span class="ttag">SEM / PPC</span><span class="marks">10 marks</span></div>
+  </div>
+  <div class="ticon">+</div>
+</div>
+<div class="sol"><div class="sdivider"></div>
+  <div class="spoint"><div class="spoint-label">SEM Definition</div>
+  <div class="keybox"><b>SEM (Search Engine Marketing)</b> is the practice of marketing a business using paid advertisements that appear on search engine results pages (SERPs). It is also called <b>paid search</b> or <b>search advertising</b>. Google Ads (formerly AdWords) is the most popular SEM platform.</div></div>
+
+  <div class="spoint"><div class="spoint-label">SEO vs SEM</div>
+  <table class="ctbl">
+    <tr><th>SEO</th><th>SEM</th></tr>
+    <tr><td>Organic (free) traffic</td><td>Paid traffic</td></tr>
+    <tr><td>Slow results (months)</td><td>Immediate results</td></tr>
+    <tr><td>Long-term sustainability</td><td>Stops when budget stops</td></tr>
+    <tr><td>High credibility</td><td>Marked as "Ad" in results</td></tr>
+  </table></div>
+
+  <div class="spoint"><div class="spoint-label">PPC (Pay-Per-Click)</div>
+  <ul>
+    <li><b>Definition:</b> An online advertising model where the advertiser pays a fee each time a user clicks on their ad.</li>
+    <li><b>How it works:</b> Advertisers bid on keywords. When a user searches that keyword, the ad is shown. Advertiser only pays when the ad is clicked.</li>
+    <li><b>Formula:</b> CPC (Cost per Click) = Ad spend / Number of clicks</li>
+    <li><b>Types:</b> Search ads, Display ads, Shopping ads, Video ads (YouTube), Remarketing ads</li>
+  </ul></div>
+
+  <div class="spoint"><div class="spoint-label">Google Ads — Working Process</div>
+  <ul>
+    <li><b>Step 1 — Keyword Selection:</b> Advertiser selects target keywords using Google Keyword Planner.</li>
+    <li><b>Step 2 — Bidding:</b> Advertiser sets max CPC bid (how much they're willing to pay per click).</li>
+    <li><b>Step 3 — Ad Auction:</b> Google runs an auction every time a search is made. Ad Rank = Bid × Quality Score.</li>
+    <li><b>Step 4 — Quality Score:</b> Based on expected CTR, ad relevance, and landing page experience (1–10).</li>
+    <li><b>Step 5 — Ad Display:</b> Ads with highest Ad Rank appear at top of SERP (marked as "Sponsored").</li>
+    <li><b>Step 6 — Reporting:</b> Google Ads dashboard shows impressions, clicks, CTR, conversions, CPC, and ROAS.</li>
+  </ul></div>
+  <div class="ans"><div class="ans-lbl">Key Formula</div><p>Ad Rank = Max CPC Bid × Quality Score &nbsp;|&nbsp; Actual CPC = (Ad Rank of competitor below you / Your Quality Score) + ₹0.01</p></div>
+</div></div>
+
+<!-- Q2-3 -->
+<div class="qblock must" id="q2-3">
+<div class="qhead" onclick="toggle('q2-3')">
+  <div class="qn">Q3</div>
+  <div class="qinfo">
+    <div class="qtxt">What is Content Marketing? Explain its importance, types of content, and the role of blogging in digital marketing.</div>
+    <div class="qmeta"><span class="fbadge f-hot">🔥 Asked 7×</span><span class="ttag">Content Marketing</span><span class="marks">10 marks</span></div>
+  </div>
+  <div class="ticon">+</div>
+</div>
+<div class="sol"><div class="sdivider"></div>
+  <div class="spoint"><div class="spoint-label">Definition</div>
+  <div class="keybox"><b>Content Marketing</b> is a strategic marketing approach focused on creating and distributing <b>valuable, relevant, and consistent content</b> to attract and retain a clearly defined audience — and ultimately, to drive profitable customer action.<br><br>Key principle: <i>"Don't sell products, tell stories."</i></div></div>
+
+  <div class="spoint"><div class="spoint-label">Types of Content</div>
+  <ul>
+    <li><b>Blog Posts/Articles:</b> Inform, educate, improve SEO</li>
+    <li><b>Videos:</b> YouTube, Instagram Reels, product demos, tutorials</li>
+    <li><b>Infographics:</b> Visual data representation, highly shareable</li>
+    <li><b>Podcasts:</b> Audio content for on-the-go consumption</li>
+    <li><b>E-books &amp; Whitepapers:</b> Lead generation, authority building</li>
+    <li><b>Case Studies:</b> Build trust through real customer success stories</li>
+    <li><b>Social Media Posts:</b> Short-form content for engagement</li>
+    <li><b>Email Newsletters:</b> Regular updates to subscribers</li>
+    <li><b>Webinars:</b> Live educational sessions</li>
+  </ul></div>
+
+  <div class="spoint"><div class="spoint-label">Importance of Content Marketing</div>
+  <ul>
+    <li>Drives <b>organic traffic</b> through SEO</li>
+    <li>Builds <b>brand authority</b> and trust</li>
+    <li>Generates <b>leads</b> at low cost</li>
+    <li>Nurtures customers through the buying journey</li>
+    <li>Supports all other digital marketing channels</li>
+  </ul></div>
+
+  <div class="spoint"><div class="spoint-label">Role of Blogging in Digital Marketing</div>
+  <ul>
+    <li><b>SEO Boost:</b> Each blog post is a new indexed page — more content = more keywords = better ranking</li>
+    <li><b>Inbound Traffic:</b> Answers questions users are searching for, bringing them to the site organically</li>
+    <li><b>Lead Generation:</b> CTA within blog posts (subscribe, download, contact) convert readers to leads</li>
+    <li><b>Social Media Content:</b> Blog articles are repurposed into posts, infographics, short videos</li>
+    <li><b>Brand Voice:</b> Consistent blog content establishes expertise and personality</li>
+  </ul></div>
+  <div class="ans"><div class="ans-lbl">Key Quote for Exam</div><p>"Content is king" — Bill Gates (1996). Quality content attracts, educates, and converts customers without hard-selling.</p></div>
+</div></div>
+
+<!-- Q2-4 -->
+<div class="qblock high" id="q2-4">
+<div class="qhead" onclick="toggle('q2-4')">
+  <div class="qn">Q4</div>
+  <div class="qinfo">
+    <div class="qtxt">What is Email Marketing? Explain its advantages, disadvantages, types, and best practices. What is Viral Marketing?</div>
+    <div class="qmeta"><span class="fbadge f-warm">⚡ Asked 6×</span><span class="ttag">Email / Viral Marketing</span><span class="marks">10 marks</span></div>
+  </div>
+  <div class="ticon">+</div>
+</div>
+<div class="sol"><div class="sdivider"></div>
+  <div class="spoint"><div class="spoint-label">Email Marketing — Definition</div>
+  <div class="keybox"><b>Email Marketing</b> is the use of email to promote products or services, nurture relationships with customers, and drive conversions. It is one of the highest ROI channels in digital marketing (avg. ROI: ₹42 for every ₹1 spent).</div></div>
+
+  <div class="spoint"><div class="spoint-label">Types of Email Campaigns</div>
+  <ul>
+    <li><b>Welcome Emails:</b> Sent to new subscribers — introduce brand, set expectations</li>
+    <li><b>Newsletter:</b> Regular updates about content, products, industry news</li>
+    <li><b>Promotional Emails:</b> Offers, discounts, flash sales</li>
+    <li><b>Transactional Emails:</b> Order confirmation, shipping updates, password reset</li>
+    <li><b>Drip Campaigns:</b> Automated series of emails triggered by user behavior</li>
+    <li><b>Re-engagement Emails:</b> Win back inactive subscribers</li>
+  </ul></div>
+
+  <div class="spoint"><div class="spoint-label">Advantages vs Disadvantages</div>
+  <table class="ctbl">
+    <tr><th>Advantages</th><th>Disadvantages</th></tr>
+    <tr><td>High ROI (cost-effective)</td><td>Risk of being marked as spam</td></tr>
+    <tr><td>Direct communication with customer</td><td>Low open rates if list not maintained</td></tr>
+    <tr><td>Personalizable and segmentable</td><td>Requires permission (opt-in laws)</td></tr>
+    <tr><td>Measurable (open rate, CTR)</td><td>Design must be mobile-responsive</td></tr>
+    <tr><td>Automated workflows save time</td><td>List building takes time</td></tr>
+  </table></div>
+
+  <div class="spoint"><div class="spoint-label">Viral Marketing</div>
+  <div class="keybox"><b>Viral Marketing</b> is a strategy where content is designed to be shared rapidly by users, spreading like a virus across the internet. It leverages word-of-mouth and social sharing to amplify reach at minimal cost.<br><br><b>Examples:</b> Ice Bucket Challenge, "Will It Blend?" videos, Zomato meme campaigns.</div></div>
+  <ul>
+    <li><b>Key element:</b> Content must trigger emotion — humor, surprise, inspiration, outrage</li>
+    <li><b>Platforms:</b> YouTube, WhatsApp, Instagram, Twitter are primary channels</li>
+    <li><b>Advantage:</b> Exponential reach at near-zero cost</li>
+    <li><b>Risk:</b> Hard to predict; can backfire if message is misunderstood</li>
+  </ul>
+</div></div>
+
+<!-- Q2-5 -->
+<div class="qblock high" id="q2-5">
+<div class="qhead" onclick="toggle('q2-5')">
+  <div class="qn">Q5</div>
+  <div class="qinfo">
+    <div class="qtxt">What is Marketing Gamification? Explain with examples. Also explain Online Campaign Management.</div>
+    <div class="qmeta"><span class="fbadge f-warm">⚡ Asked 5×</span><span class="ttag">Gamification</span><span class="marks">10 marks</span></div>
+  </div>
+  <div class="ticon">+</div>
+</div>
+<div class="sol"><div class="sdivider"></div>
+  <div class="spoint"><div class="spoint-label">Marketing Gamification — Definition</div>
+  <div class="keybox"><b>Gamification</b> is the application of game-design elements (points, badges, leaderboards, rewards, challenges) in non-game marketing contexts to <b>increase customer engagement, loyalty, and behavior</b>.</div></div>
+
+  <div class="spoint"><div class="spoint-label">Game Elements Used in Marketing</div>
+  <ul>
+    <li><b>Points:</b> Reward customers for actions (buying, sharing, reviewing). E.g., loyalty points on Flipkart.</li>
+    <li><b>Badges/Achievements:</b> Digital badges for milestones. E.g., Swiggy's "Super Fan" badge.</li>
+    <li><b>Leaderboards:</b> Show top users publicly — creates competition. E.g., fitness apps.</li>
+    <li><b>Challenges &amp; Quests:</b> Time-limited tasks with rewards. E.g., Duolingo streaks.</li>
+    <li><b>Spin-the-Wheel:</b> Random reward popup on websites to collect emails.</li>
+    <li><b>Progress Bars:</b> LinkedIn profile completeness — motivates action.</li>
+  </ul></div>
+
+  <div class="spoint"><div class="spoint-label">Real Examples</div>
+  <ul>
+    <li><b>Starbucks Rewards:</b> Stars for every purchase, redeemable for free drinks</li>
+    <li><b>Nike Run Club:</b> Badges and challenges for running milestones</li>
+    <li><b>Amazon:</b> Countdown timers and "Limited Stock" messages create urgency</li>
+    <li><b>Paytm/CRED:</b> Cashback challenges and reward coins</li>
+  </ul></div>
+
+  <div class="spoint"><div class="spoint-label">Online Campaign Management</div>
+  <ul>
+    <li><b>Definition:</b> The process of planning, executing, monitoring, and optimizing digital marketing campaigns across channels.</li>
+    <li><b>Steps:</b> Define goals → Identify target audience → Choose channels → Create content → Launch → Monitor KPIs → Optimize → Report</li>
+    <li><b>Key KPIs:</b> Impressions, CTR, Conversion Rate, Cost per Acquisition (CPA), Return on Ad Spend (ROAS)</li>
+    <li><b>Tools:</b> Google Ads, Meta Business Suite, Mailchimp, HubSpot, Google Analytics</li>
+  </ul></div>
+</div></div>
+
+<div class="tipbox"><div class="tiplbl">Exam Tip — Unit II</div><p><b>SEO question is guaranteed every year</b> — always write both On-page and Off-page techniques. For SEM/PPC, mention the Ad Rank formula. Content marketing questions often ask for types + blogging role combined. If asked "explain digital promotion techniques", cover all: SEO, SEM, email, viral, content, social media, mobile, video in one answer.</p></div>
+</div><!-- /u2 -->
+
+<!-- ═══════════ UNIT 3 ═══════════ -->
+<div class="panel" id="u3">
+<div class="uhdr"><div class="ubig">III</div><div><div class="utitle">Social Media Marketing &amp; Mobile/Video Marketing</div><div class="usub">SMM · Mobile · Video · Analytics · STP Tools</div></div></div>
+<div class="legend">
+  <div class="legend-item"><div class="lbar" style="background:var(--coral)"></div>Must-do (7–8×)</div>
+  <div class="legend-item"><div class="lbar" style="background:var(--blue)"></div>High (5–6×)</div>
+</div>
+<div class="slbl" style="color:var(--coral)">🔥 Most Asked Questions</div>
+
+<div class="qblock must" id="q3-1b">
+<div class="qhead" onclick="toggle('q3-1b')">
+  <div class="qn">Q1</div>
+  <div class="qinfo">
+    <div class="qtxt">What is Mobile Marketing? Explain its types, advantages, and challenges. How is it different from traditional marketing?</div>
+    <div class="qmeta"><span class="fbadge f-hot">🔥 Asked 7×</span><span class="ttag">Mobile Marketing</span><span class="marks">10 marks</span></div>
+  </div>
+  <div class="ticon">+</div>
+</div>
+<div class="sol"><div class="sdivider"></div>
+  <div class="spoint"><div class="spoint-label">Definition</div>
+  <div class="keybox"><b>Mobile Marketing</b> is a multi-channel digital marketing strategy aimed at reaching a target audience on their smartphones, tablets, and other mobile devices via websites, email, SMS, social media, apps, and other mobile platforms.</div></div>
+  <div class="spoint"><div class="spoint-label">Types of Mobile Marketing</div>
+  <ul>
+    <li><b>SMS Marketing:</b> Promotional text messages, OTP-based offers. Highest open rate (98%)</li>
+    <li><b>In-App Advertising:</b> Ads within mobile apps (banner, interstitial, native)</li>
+    <li><b>Push Notifications:</b> App notifications sent directly to user's device</li>
+    <li><b>Mobile Search Ads:</b> Google Ads optimized for mobile searches</li>
+    <li><b>QR Codes:</b> Scan to open URL, make payment, get offers</li>
+    <li><b>Location-Based Marketing:</b> Geofencing — send offer when user is near a store</li>
+    <li><b>WhatsApp Marketing:</b> Business messaging, catalogs, customer service</li>
+    <li><b>Mobile Video Ads:</b> YouTube, Instagram Reels pre-roll ads</li>
+  </ul></div>
+  <div class="spoint"><div class="spoint-label">Advantages</div>
+  <ul>
+    <li>Reaches users anywhere, anytime (always-on device)</li>
+    <li>Highly personalized with GPS and behavioral data</li>
+    <li>High SMS open rates vs email</li>
+    <li>Enables real-time interaction and instant response</li>
+    <li>Cost-effective compared to TV or print</li>
+  </ul></div>
+  <div class="spoint"><div class="spoint-label">Challenges</div>
+  <ul>
+    <li>Small screen — limited ad real estate</li>
+    <li>User privacy concerns (location tracking)</li>
+    <li>Ad blockers reducing visibility</li>
+    <li>Fragmented Android ecosystem — compatibility issues</li>
+    <li>SMS spam regulations (DND — Do Not Disturb)</li>
+  </ul></div>
+</div></div>
+
+<div class="qblock must" id="q3-2b">
+<div class="qhead" onclick="toggle('q3-2b')">
+  <div class="qn">Q2</div>
+  <div class="qinfo">
+    <div class="qtxt">Explain Video Marketing in digital marketing. What are its types, benefits, and platforms? How does YouTube help in marketing?</div>
+    <div class="qmeta"><span class="fbadge f-hot">🔥 Asked 6×</span><span class="ttag">Video Marketing</span><span class="marks">10 marks</span></div>
+  </div>
+  <div class="ticon">+</div>
+</div>
+<div class="sol"><div class="sdivider"></div>
+  <div class="spoint"><div class="spoint-label">Definition</div>
+  <div class="keybox"><b>Video Marketing</b> is the use of video content to promote, educate about, or build awareness for a product, service, or brand. It is the fastest growing digital marketing format — <b>80% of all internet traffic is video</b> (Cisco).</div></div>
+  <div class="spoint"><div class="spoint-label">Types of Marketing Videos</div>
+  <ul>
+    <li><b>Explainer Videos:</b> Animated short videos explaining how a product works (SaaS companies)</li>
+    <li><b>Product Demo Videos:</b> Showcase product features and usage</li>
+    <li><b>Testimonial Videos:</b> Customer reviews in video format — high trust</li>
+    <li><b>How-To / Tutorial Videos:</b> Step-by-step guides that attract search traffic</li>
+    <li><b>Live Videos:</b> Facebook Live, Instagram Live — authentic, real-time engagement</li>
+    <li><b>Short-Form Reels:</b> Instagram Reels, YouTube Shorts, TikTok — high organic reach</li>
+    <li><b>Webinars:</b> Educational live sessions for B2B lead generation</li>
+    <li><b>Brand Story Videos:</b> Emotional storytelling to build brand identity</li>
+  </ul></div>
+  <div class="spoint"><div class="spoint-label">YouTube for Marketing</div>
+  <ul>
+    <li>2nd largest search engine — users search "how to" videos before buying</li>
+    <li><b>YouTube Ads:</b> Skippable in-stream ads, non-skippable, bumper ads (6 sec), Discovery ads</li>
+    <li>Video SEO: Optimize title, description, tags, thumbnail for discoverability</li>
+    <li>Channel analytics: Views, watch time, subscriber growth, CTR, revenue</li>
+    <li>Monetization through ads, memberships, merchandise shelf</li>
+  </ul></div>
+</div></div>
+
+<div class="qblock high" id="q3-3b">
+<div class="qhead" onclick="toggle('q3-3b')">
+  <div class="qn">Q3</div>
+  <div class="qinfo">
+    <div class="qtxt">Explain how Marketing Analytics tools are used for Segmentation, Targeting, and Positioning (STP) in digital marketing.</div>
+    <div class="qmeta"><span class="fbadge f-warm">⚡ Asked 6×</span><span class="ttag">Analytics / STP</span><span class="marks">10 marks</span></div>
+  </div>
+  <div class="ticon">+</div>
+</div>
+<div class="sol"><div class="sdivider"></div>
+  <div class="spoint"><div class="spoint-label">STP Framework</div>
+  <div class="keybox"><b>STP (Segmentation → Targeting → Positioning)</b> is a strategic marketing framework used to divide a market into groups, select the most valuable group(s), and position your offering effectively to that group.</div></div>
+  <div class="spoint"><div class="spoint-label">Using Analytics for Each Step</div>
+  <ul>
+    <li><b>Segmentation (Google Analytics / Meta Insights):</b> Divide audience by demographics (age, gender), geography, behavior (pages visited, time on site), psychographics (interests), device (mobile/desktop). Tools: Google Analytics Audiences, Facebook Audience Insights.</li>
+    <li><b>Targeting (Google Ads / Meta Ads):</b> Choose the most profitable segment. Use lookalike audiences, custom audiences, remarketing lists. Tools: Google Display Network, Facebook Custom Audiences.</li>
+    <li><b>Positioning (A/B Testing / Heat Maps):</b> Test different messages to see which resonates best with the target segment. Tools: Google Optimize, Hotjar, Crazy Egg.</li>
+  </ul></div>
+  <div class="spoint"><div class="spoint-label">Key Analytics Tools</div>
+  <ul>
+    <li><b>Google Analytics:</b> Website traffic, user behavior, conversion tracking, funnel analysis</li>
+    <li><b>Facebook Insights:</b> Page reach, post engagement, audience demographics</li>
+    <li><b>SEMrush / Ahrefs:</b> SEO analytics, keyword ranking, competitor analysis</li>
+    <li><b>HubSpot:</b> CRM + email analytics + campaign tracking</li>
+    <li><b>Google Search Console:</b> Organic search performance, click-through rates</li>
+  </ul></div>
+</div></div>
+
+<div class="tipbox"><div class="tiplbl">Exam Tip — Unit III</div><p>Mobile marketing types (SMS, in-app, push, QR, geofencing) and video marketing types are very commonly asked as 10-mark questions. Always mention <b>real Indian examples</b> (Zomato, Paytm, Swiggy, Flipkart) — it adds credibility and shows application of concepts.</p></div>
+</div><!-- /u3 -->
+
+<!-- ═══════════ UNIT 4 ═══════════ -->
+<div class="panel" id="u4">
+<div class="uhdr"><div class="ubig">IV</div><div><div class="utitle">Designing Organisation for Digital Success</div><div class="usub">Digital Transformation · ROI · Online PR · Website Design · Leadership</div></div></div>
+<div class="legend">
+  <div class="legend-item"><div class="lbar" style="background:var(--coral)"></div>Must-do (7–8×)</div>
+  <div class="legend-item"><div class="lbar" style="background:var(--blue)"></div>High (5–6×)</div>
+</div>
+<div class="slbl" style="color:var(--coral)">🔥 Most Asked Questions</div>
+
+<div class="qblock must" id="q4-1b">
+<div class="qhead" onclick="toggle('q4-1b')">
+  <div class="qn">Q1</div>
+  <div class="qinfo">
+    <div class="qtxt">What is Digital Transformation? Explain the Digital Transformation Framework and its key pillars.</div>
+    <div class="qmeta"><span class="fbadge f-hot">🔥 Asked 8×</span><span class="ttag">Digital Transformation</span><span class="marks">10 marks</span></div>
+  </div>
+  <div class="ticon">+</div>
+</div>
+<div class="sol"><div class="sdivider"></div>
+  <div class="spoint"><div class="spoint-label">Definition</div>
+  <div class="keybox"><b>Digital Transformation</b> is the process of integrating digital technology into all areas of a business, fundamentally changing how it operates and delivers value to customers. It involves a cultural shift requiring organizations to challenge the status quo and embrace experimentation.</div></div>
+  <div class="spoint"><div class="spoint-label">Why Digital Transformation?</div>
+  <ul>
+    <li>Changing customer expectations (always-on, personalized experiences)</li>
+    <li>Competitive pressure from digital-native startups</li>
+    <li>Need for operational efficiency and cost reduction</li>
+    <li>Data-driven decision making</li>
+    <li>New revenue models (subscription, platform, marketplace)</li>
+  </ul></div>
+  <div class="spoint"><div class="spoint-label">Digital Transformation Framework — 5 Key Pillars</div>
+  <ul>
+    <li><b>1. Customer Experience:</b> Use data and technology to deliver personalized, seamless, omnichannel experiences. Tools: CRM, AI chatbots, recommendation engines.</li>
+    <li><b>2. Operational Processes:</b> Automate and digitize internal processes. Tools: ERP, RPA (Robotic Process Automation), AI, cloud computing.</li>
+    <li><b>3. Business Model Innovation:</b> New revenue streams — from product to platform (Uber, Airbnb), subscription (Netflix), freemium (Spotify).</li>
+    <li><b>4. Data &amp; Analytics:</b> Leverage big data, AI, and analytics for smarter decisions. Move from gut-feel to data-driven.</li>
+    <li><b>5. Digital Culture &amp; Leadership:</b> Foster innovation mindset, agile teams, digital literacy. CEO / CDO (Chief Digital Officer) drives the transformation.</li>
+  </ul></div>
+  <div class="spoint"><div class="spoint-label">Indian Examples</div>
+  <ul>
+    <li><b>HDFC Bank:</b> Digital banking, chatbot EVA, paperless loans</li>
+    <li><b>Tata Motors:</b> Connected cars, EV platform (Tata.ev)</li>
+    <li><b>Government:</b> DigiLocker, UPI (NPCI), CoWIN, Aadhaar</li>
+  </ul></div>
+</div></div>
+
+<div class="qblock must" id="q4-2b">
+<div class="qhead" onclick="toggle('q4-2b')">
+  <div class="qn">Q2</div>
+  <div class="qinfo">
+    <div class="qtxt">What is ROI in Digital Marketing? How do you measure and evaluate the cost-effectiveness of digital marketing strategies?</div>
+    <div class="qmeta"><span class="fbadge f-hot">🔥 Asked 7×</span><span class="ttag">ROI Measurement</span><span class="marks">10 marks</span></div>
+  </div>
+  <div class="ticon">+</div>
+</div>
+<div class="sol"><div class="sdivider"></div>
+  <div class="spoint"><div class="spoint-label">ROI Definition &amp; Formula</div>
+  <div class="keybox"><b>ROI (Return on Investment)</b> in digital marketing measures the profit or loss generated from a digital campaign relative to its cost.<br><br>ROI (%) = [(Revenue from campaign − Cost of campaign) / Cost of campaign] × 100</div></div>
+  <div class="spoint"><div class="spoint-label">Key Digital Marketing Metrics for ROI Measurement</div>
+  <ul>
+    <li><b>CPC (Cost Per Click):</b> Total spend / Number of clicks. Measures ad efficiency.</li>
+    <li><b>CPL (Cost Per Lead):</b> Total spend / Number of leads generated.</li>
+    <li><b>CPA (Cost Per Acquisition):</b> Total spend / Number of conversions (purchases).</li>
+    <li><b>ROAS (Return on Ad Spend):</b> Revenue / Ad Spend. E.g., ROAS of 5 = ₹5 earned per ₹1 spent.</li>
+    <li><b>CLV (Customer Lifetime Value):</b> Total revenue a customer generates over their lifetime.</li>
+    <li><b>CTR (Click-Through Rate):</b> Clicks / Impressions × 100. Measures ad relevance.</li>
+    <li><b>Conversion Rate:</b> Conversions / Visitors × 100. Measures how effectively traffic converts.</li>
+    <li><b>Bounce Rate:</b> % visitors who leave after one page — high bounce = poor landing page.</li>
+  </ul></div>
+  <div class="spoint"><div class="spoint-label">Evaluating Cost-Effectiveness</div>
+  <ul>
+    <li>Compare CPA across channels (SEO vs PPC vs social media)</li>
+    <li>Track multi-touch attribution — which channel contributed most to conversion</li>
+    <li>Use UTM parameters in URLs to track campaign-specific traffic in Google Analytics</li>
+    <li>Calculate channel-wise ROI and allocate budget to highest-performing channels</li>
+  </ul></div>
+  <div class="ans"><div class="ans-lbl">Key Point</div><p>Digital marketing is measurable — every rupee spent can be tracked to its output, making ROI analysis far more precise than traditional marketing.</p></div>
+</div></div>
+
+<div class="qblock must" id="q4-3b">
+<div class="qhead" onclick="toggle('q4-3b')">
+  <div class="qn">Q3</div>
+  <div class="qinfo">
+    <div class="qtxt">What is Online PR and Reputation Management? Explain its importance and strategies for managing online reputation.</div>
+    <div class="qmeta"><span class="fbadge f-hot">🔥 Asked 7×</span><span class="ttag">Online PR &amp; ORM</span><span class="marks">10 marks</span></div>
+  </div>
+  <div class="ticon">+</div>
+</div>
+<div class="sol"><div class="sdivider"></div>
+  <div class="spoint"><div class="spoint-label">Online PR — Definition</div>
+  <div class="keybox"><b>Online PR (Public Relations)</b> is the practice of managing and promoting a brand's image and communication through digital channels — including news websites, blogs, social media, and online press releases — to build credibility and manage public perception.</div></div>
+  <div class="spoint"><div class="spoint-label">Reputation Management — Definition</div>
+  <div class="keybox"><b>Online Reputation Management (ORM)</b> is the practice of monitoring, influencing, and improving how a brand or individual is perceived online. It involves tracking mentions, responding to reviews, and suppressing negative content.</div></div>
+  <div class="spoint"><div class="spoint-label">Strategies for ORM</div>
+  <ul>
+    <li><b>Monitor Mentions:</b> Use tools like Google Alerts, Mention.com, Brand24 to track brand mentions in real time.</li>
+    <li><b>Respond to Reviews:</b> Reply to both positive and negative reviews on Google, Zomato, Flipkart. Show empathy and resolution for complaints.</li>
+    <li><b>Create Positive Content:</b> Blog posts, press releases, success stories push negative results down in search.</li>
+    <li><b>Social Media Engagement:</b> Active, helpful presence on social media builds goodwill.</li>
+    <li><b>Influencer Marketing:</b> Credible endorsements improve brand perception.</li>
+    <li><b>Crisis Management:</b> Have a plan for PR crises — be transparent, apologise quickly, communicate solutions.</li>
+    <li><b>SEO for Reputation:</b> Rank your own content above negative articles in Google search results.</li>
+  </ul></div>
+  <div class="ans"><div class="ans-lbl">Key Point</div><p>It takes 20 years to build a reputation and 5 minutes to ruin it online. ORM is not just damage control — it's proactively building and maintaining trust every day.</p></div>
+</div></div>
+
+<div class="qblock high" id="q4-4b">
+<div class="qhead" onclick="toggle('q4-4b')">
+  <div class="qn">Q4</div>
+  <div class="qinfo">
+    <div class="qtxt">Explain website design planning: site structure, user requirements, design principles, development, and testing.</div>
+    <div class="qmeta"><span class="fbadge f-warm">⚡ Asked 6×</span><span class="ttag">Website Design</span><span class="marks">10 marks</span></div>
+  </div>
+  <div class="ticon">+</div>
+</div>
+<div class="sol"><div class="sdivider"></div>
+  <div class="spoint"><div class="spoint-label">Steps in Website Planning &amp; Design</div>
+  <ul>
+    <li><b>1. Define Goals:</b> What is the website for? (e-commerce, branding, information, lead generation). Define KPIs.</li>
+    <li><b>2. Understand User Requirements:</b> Target audience research — demographics, device preference, needs. Create user personas.</li>
+    <li><b>3. Site Structure / IA (Information Architecture):</b> Design the sitemap — hierarchy of pages. Clear navigation, logical categories. No page should be more than 3 clicks from homepage.</li>
+    <li><b>4. UX &amp; Wireframing:</b> Low-fidelity wireframes for each page layout before visual design. Focus on usability — where to place CTAs, forms, navigation.</li>
+    <li><b>5. UI Design:</b> Color scheme, typography, imagery, branding. Must align with brand identity. Use design tools: Figma, Adobe XD.</li>
+    <li><b>6. Development:</b> Front-end (HTML, CSS, JS) + Back-end (PHP, Node.js) + CMS (WordPress, Shopify). Ensure mobile responsiveness.</li>
+    <li><b>7. Testing:</b> Cross-browser testing, mobile testing, page speed testing (Google PageSpeed Insights), user acceptance testing (UAT), security testing.</li>
+    <li><b>8. Launch &amp; Maintenance:</b> Deploy, submit sitemap to Google Search Console, monitor analytics, update content regularly.</li>
+  </ul></div>
+  <div class="note">Key web design principles: Simplicity, Consistency, Hierarchy, Contrast, Whitespace, Mobile-first, Accessibility (WCAG guidelines).</div>
+</div></div>
+
+<div class="tipbox"><div class="tiplbl">Exam Tip — Unit IV</div><p>Digital Transformation is the <b>most asked Unit IV question</b> — always include the 5 pillars and Indian examples (UPI, Aadhaar, CoWIN). ROI questions need the formula + at least 5 metrics with their formulae. ORM questions must include monitoring tools (Google Alerts, Mention) + response strategies + crisis management.</p></div>
+</div><!-- /u4 -->
+
+<!-- ═══════════ UNIT 5 ═══════════ -->
+<div class="panel" id="u5">
+<div class="uhdr"><div class="ubig">V</div><div><div class="utitle">Digital Innovation and Trends</div><div class="usub">Security &amp; Privacy · Trends · Online Communities · e-CRM · Digital Revolution</div></div></div>
+<div class="legend">
+  <div class="legend-item"><div class="lbar" style="background:var(--coral)"></div>Must-do (7–8×)</div>
+  <div class="legend-item"><div class="lbar" style="background:var(--blue)"></div>High (5–6×)</div>
+</div>
+<div class="slbl" style="color:var(--coral)">🔥 Most Asked Questions</div>
+
+<div class="qblock must" id="q5-1b">
+<div class="qhead" onclick="toggle('q5-1b')">
+  <div class="qn">Q1</div>
+  <div class="qinfo">
+    <div class="qtxt">Explain the current trends in Digital Marketing in India and globally. What is the role of AI, AR, and voice search in future digital marketing?</div>
+    <div class="qmeta"><span class="fbadge f-hot">🔥 Asked 8×</span><span class="ttag">Trends in Digital Mktg</span><span class="marks">10 marks</span></div>
+  </div>
+  <div class="ticon">+</div>
+</div>
+<div class="sol"><div class="sdivider"></div>
+  <div class="spoint"><div class="spoint-label">Global Digital Marketing Trends</div>
+  <ul>
+    <li><b>1. AI &amp; Machine Learning:</b> Personalized content recommendations (Netflix, Amazon), chatbots (ChatGPT, Claude), predictive analytics, programmatic advertising.</li>
+    <li><b>2. Voice Search Optimization:</b> 50%+ searches are voice-based (Siri, Alexa, Google Assistant). Marketers must optimize for conversational, long-tail keywords.</li>
+    <li><b>3. Short-Form Video:</b> Instagram Reels, YouTube Shorts, TikTok. Highest organic reach format in 2023–24.</li>
+    <li><b>4. Influencer Marketing:</b> Micro-influencers (10K–100K followers) have higher engagement than celebrities. Cost-effective for niche targeting.</li>
+    <li><b>5. Personalization at Scale:</b> AI-powered hyper-personalization — right message, right person, right time, right channel.</li>
+    <li><b>6. AR / VR Marketing:</b> Augmented reality try-on features (IKEA app, Lenskart), virtual showrooms, immersive brand experiences.</li>
+    <li><b>7. Social Commerce:</b> Buying directly within social platforms (Instagram Shopping, WhatsApp Business catalog).</li>
+    <li><b>8. Privacy-First Marketing:</b> Cookieless future (Google phasing out 3rd party cookies). Shift to first-party data, contextual targeting.</li>
+    <li><b>9. Metaverse Marketing:</b> Virtual events, brand presence in metaverse platforms (Decentraland, Roblox).</li>
+    <li><b>10. Sustainability Marketing:</b> Consumers prefer eco-conscious brands — green marketing is rising.</li>
+  </ul></div>
+  <div class="spoint"><div class="spoint-label">Indian-Specific Trends</div>
+  <ul>
+    <li>Vernacular content marketing (Hindi, Tamil, Telugu digital users growing fast)</li>
+    <li>WhatsApp as a major marketing channel (500M+ users in India)</li>
+    <li>UPI-linked marketing — offers tied to payment (PhonePe, Google Pay)</li>
+    <li>Jio's digital ecosystem — content + commerce integration</li>
+    <li>Influencer marketing via Moj, Josh (Indian short-video platforms)</li>
+  </ul></div>
+</div></div>
+
+<div class="qblock must" id="q5-2b">
+<div class="qhead" onclick="toggle('q5-2b')">
+  <div class="qn">Q2</div>
+  <div class="qinfo">
+    <div class="qtxt">Explain security and privacy issues in digital marketing. What are data protection laws and how do marketers handle them?</div>
+    <div class="qmeta"><span class="fbadge f-hot">🔥 Asked 7×</span><span class="ttag">Security &amp; Privacy</span><span class="marks">10 marks</span></div>
+  </div>
+  <div class="ticon">+</div>
+</div>
+<div class="sol"><div class="sdivider"></div>
+  <div class="spoint"><div class="spoint-label">Key Security Issues in Digital Marketing</div>
+  <ul>
+    <li><b>Data Breaches:</b> Hackers steal customer databases containing emails, passwords, payment info. E.g., Facebook/Cambridge Analytica scandal (87M users' data misused).</li>
+    <li><b>Ad Fraud:</b> Fake clicks on PPC ads draining advertiser budgets. Click bots cost the industry $35 billion/year.</li>
+    <li><b>Phishing &amp; Spam:</b> Fake emails or websites impersonating brands to steal user data.</li>
+    <li><b>Malware in Ads (Malvertising):</b> Malicious code delivered through legitimate ad networks.</li>
+    <li><b>Account Hacking:</b> Brand social media accounts compromised, posting inappropriate content.</li>
+    <li><b>Fake Reviews:</b> Competitors posting fake negative reviews or companies buying fake positive reviews.</li>
+  </ul></div>
+  <div class="spoint"><div class="spoint-label">Privacy Issues</div>
+  <ul>
+    <li><b>Third-Party Cookies:</b> Tracking users across websites without explicit consent</li>
+    <li><b>Location Data Collection:</b> Apps tracking user location for targeted ads</li>
+    <li><b>Behavioral Profiling:</b> Building detailed profiles from browsing, shopping, search history</li>
+    <li><b>Children's Privacy:</b> Targeting ads to underage users</li>
+  </ul></div>
+  <div class="spoint"><div class="spoint-label">Data Protection Laws</div>
+  <ul>
+    <li><b>GDPR (EU, 2018):</b> General Data Protection Regulation. Requires explicit user consent for data collection, right to erasure ("right to be forgotten"), data portability.</li>
+    <li><b>India — DPDP Act 2023:</b> Digital Personal Data Protection Act. Consent-based data processing, data fiduciary obligations, penalties up to ₹250 crore.</li>
+    <li><b>CCPA (California, USA):</b> California Consumer Privacy Act — gives users right to know, delete, and opt-out of data sale.</li>
+  </ul></div>
+  <div class="spoint"><div class="spoint-label">How Marketers Handle Privacy</div>
+  <ul>
+    <li>Collect only necessary data (data minimization)</li>
+    <li>Use clear consent forms and cookie banners</li>
+    <li>Switch to first-party data (own data collected with consent)</li>
+    <li>SSL/HTTPS encryption for websites</li>
+    <li>Regular security audits and penetration testing</li>
+  </ul></div>
+</div></div>
+
+<div class="qblock must" id="q5-3b">
+<div class="qhead" onclick="toggle('q5-3b')">
+  <div class="qn">Q3</div>
+  <div class="qinfo">
+    <div class="qtxt">What are Online Communities? Explain the concept of Co-creation in digital marketing with examples.</div>
+    <div class="qmeta"><span class="fbadge f-hot">🔥 Asked 6×</span><span class="ttag">Online Communities / Co-creation</span><span class="marks">10 marks</span></div>
+  </div>
+  <div class="ticon">+</div>
+</div>
+<div class="sol"><div class="sdivider"></div>
+  <div class="spoint"><div class="spoint-label">Online Communities — Definition</div>
+  <div class="keybox"><b>Online Communities</b> are groups of people who interact digitally around a shared interest, goal, or brand. They exist on forums, social media groups, brand platforms, Reddit, Discord, or dedicated community websites.</div></div>
+  <div class="spoint"><div class="spoint-label">Types of Online Communities</div>
+  <ul>
+    <li><b>Brand Communities:</b> Harley-Davidson HOG community, Apple Support Community</li>
+    <li><b>Interest Communities:</b> Reddit subreddits, gaming Discord servers</li>
+    <li><b>Learning Communities:</b> Stack Overflow, Quora, GitHub</li>
+    <li><b>Customer Support Communities:</b> Microsoft Community, Samsung Members</li>
+    <li><b>Social Media Groups:</b> Facebook Groups, LinkedIn Groups, Telegram Channels</li>
+  </ul></div>
+  <div class="spoint"><div class="spoint-label">Marketing Value of Online Communities</div>
+  <ul>
+    <li>Generate UGC (User-Generated Content) — reviews, posts, videos</li>
+    <li>Provide authentic social proof and peer recommendations</li>
+    <li>Reduce customer support costs through peer-to-peer help</li>
+    <li>Gather direct feedback for product improvement</li>
+    <li>Increase brand loyalty and customer lifetime value</li>
+  </ul></div>
+  <div class="spoint"><div class="spoint-label">Co-Creation — Definition &amp; Examples</div>
+  <div class="keybox"><b>Co-Creation</b> is the practice of involving customer
+    is the practice of involving customers in the creation of products, content, or brand experiences. It shifts the customer from passive consumer to active participant.</div></div>
+  <ul>
+    <li><b>Lays "Do Us A Flavour" campaign:</b> Customers submit and vote on new chip flavours. Winner gets ₹50 lakh. Huge engagement + new product ideas.</li>
+    <li><b>LEGO Ideas:</b> Fans submit designs; popular ones become official products.</li>
+    <li><b>Starbucks "My Starbucks Idea":</b> Customers suggest new features — 150+ ideas implemented.</li>
+    <li><b>Wikipedia:</b> Entirely co-created knowledge base.</li>
+  </ul>
+</div></div>
+
+<div class="qblock high" id="q5-4b">
+<div class="qhead" onclick="toggle('q5-4b')">
+  <div class="qn">Q4</div>
+  <div class="qinfo">
+    <div class="qtxt">What is e-CRM? Explain how to manage online customer experience. What is an e-survey and its role in digital marketing?</div>
+    <div class="qmeta"><span class="fbadge f-warm">⚡ Asked 6×</span><span class="ttag">e-CRM</span><span class="marks">10 marks</span></div>
+  </div>
+  <div class="ticon">+</div>
+</div>
+<div class="sol"><div class="sdivider"></div>
+  <div class="spoint"><div class="spoint-label">e-CRM Definition</div>
+  <div class="keybox"><b>e-CRM</b> is the use of internet-based technologies to manage customer relationships and personalise communication. Tools: Salesforce, HubSpot, Zoho CRM.</div></div>
+  <div class="spoint"><div class="spoint-label">Managing Online Customer Experience</div>
+  <ul>
+    <li><b>Fast, Mobile-Friendly Website:</b> 53% users leave sites that take 3+ seconds to load</li>
+    <li><b>Personalization:</b> Show relevant products based on browsing history</li>
+    <li><b>Live Chat &amp; Chatbots:</b> Instant 24/7 support</li>
+    <li><b>Omnichannel Consistency:</b> Same experience on website, app, social media</li>
+    <li><b>Post-Purchase Experience:</b> Order tracking, easy returns, loyalty rewards</li>
+    <li><b>Customer Feedback Loop:</b> Collect, act on, and communicate improvements</li>
+  </ul></div>
+  <div class="spoint"><div class="spoint-label">e-Survey</div>
+  <ul>
+    <li><b>Definition:</b> Online surveys to collect customer feedback and market research data</li>
+    <li><b>Tools:</b> Google Forms, SurveyMonkey, Typeform, Qualtrics</li>
+    <li><b>Types:</b> NPS (Net Promoter Score), CSAT, Product Feedback, Exit Surveys</li>
+    <li><b>Advantages:</b> Low cost, fast, global reach, automatic data analysis</li>
+  </ul></div>
+</div></div>
+
+<div class="tipbox"><div class="tiplbl">Exam Tip — Unit V</div><p>Trends question always comes — include AI, voice search, short-form video, social commerce, AR/VR, and <b>Indian examples</b> for full marks. Security/privacy must include GDPR + India's <b>DPDP Act 2023</b>. Co-creation examples (Lays, LEGO Ideas) impress examiners. For 2-mark questions memorise: ROI formula, GDPR full form, ROAS = Revenue/Ad Spend, NPS = Net Promoter Score, difference between SEO and SEM.</p></div>
+</div>
+
+</div>
+<script>
+function showTab(id,btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tb').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function toggle(id){
+  document.getElementById(id).classList.toggle('open');
+}
+</script>
+</body>
+</html>
